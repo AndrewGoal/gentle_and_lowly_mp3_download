@@ -58,7 +58,12 @@ async function main() {
       console.log(`执行命令: ${aria2Command}`);
       execSync(aria2Command, { stdio: 'inherit' });
       
-      console.log('\n✅ 所有文件下载完成！');
+      // console.log('\n✅ 所有文件下载完成！');
+      // 验证下载结果
+      console.log('\n开始验证下载结果...');
+      const verifyScript = path.join(__dirname, 'verify_downloads.js');
+      execSync(`node ${verifyScript}`, { stdio: 'inherit' });
+
     }
   } catch (error) {
     console.error('发生错误:', error.message);
