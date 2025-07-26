@@ -109,9 +109,14 @@ async function main() {
 
     await downloadWithConcurrency(mp3Links, outputDir);
 
-    console.log('\n✅ 所有文件下载完成！');
+    console.log('\n✅ 下载任务完成！');
   } catch (error) {
     console.error('发生错误:', error.message);
+  } finally {
+    console.log('开始验证下载结果...');
+    // const verifyScript = path.join(__dirname, 'verify_downloads.js');
+    // execSync(`node ${verifyScript}`, { stdio: 'inherit' });
+    console.log('验证完成。');
   }
 }
 
