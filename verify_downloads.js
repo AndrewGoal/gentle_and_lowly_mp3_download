@@ -28,6 +28,8 @@ function main() {
   } else {
     console.log('❌ 以下文件未下载:');
     missingFiles.forEach(file => console.log(`- ${file}`));
+
+    process.exit(1)
   }
 }
 

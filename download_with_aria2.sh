@@ -15,3 +15,14 @@ aria2c --input-file="mp3_download_list.txt" --dir="gentle_and_lowly_mp3" --max-c
 
 # 验证所有文件是否都已经下载完成
 node verify_downloads.js
+
+# 如果已经全部下载，将下载目录打包为zip文件
+if [ $? -eq 0 ]; then
+    echo "所有文件下载完成，正在打包..."
+    zip -r gentle_and_lowly_mp3.zip gentle_and_lowly_mp3
+    echo "打包完成：gentle_and_lowly_mp3.zip"
+else
+    echo
+    echo "下载过程中有文件未能正确下载，请检查日志。"
+    echo "取消打包"
+fi
