@@ -5,9 +5,10 @@
 ## 功能特点
 
 - 自动从网站提取MP3文件链接
-- 支持使用Node.js直接下载(实测容易卡住)
+- 支持使用Node.js直接下载(慢，不推荐)
 - 支持使用aria2c进行多线程加速下载（推荐）
 - 自动创建下载目录和下载列表
+- 支持下载完整性验证
 
 ## 安装要求
 
@@ -39,13 +40,13 @@
 
 ## 使用方法
 
-### 方法1：使用Node.js直接下载
+### 方法1：使用Node.js直接下载（慢，不推荐）
 
 ```bash
 node download_mp3.js
 ```
 
-### 方法2：使用aria2加速下载
+### 方法2：使用aria2加速下载（推荐）
 
 ```bash
 node aria_download.js
@@ -56,12 +57,22 @@ chmod +x download_with_aria2.sh
 ./download_with_aria2.sh
 ```
 
+### 运行验证脚本
+
+运行以下命令以验证所有MP3文件是否已正确下载：
+```bash
+node verify_downloads.js
+```
+
+该脚本会检查下载目录中的文件完整性，并报告缺失或损坏的文件。
+
 ## 文件说明
 
 - `download_mp3.js`: 使用Node.js直接下载MP3文件
 - `aria_download.js`: 生成aria2下载列表并使用aria2c下载
 - `download_with_aria2.sh`: 自动检查aria2c是否安装并执行下载的shell脚本
 - `mp3_download_list.txt`: 自动生成的aria2下载列表
+- `verify_downloads.js`: 下载完整性验证脚本
 
 ## 下载内容
 
