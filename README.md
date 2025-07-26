@@ -69,9 +69,10 @@ node verify_downloads.js
 
 - `download_mp3.js`: 使用Node.js直接下载MP3文件
 - `aria_download.js`: 生成aria2下载列表并使用aria2c下载
-- `download_with_aria2.sh`: 自动检查aria2c是否安装并执行下载的shell脚本
+- `download_with_aria2.sh`: 用aria_download.js生成下载任务文件，用aria2c下载，完成后验证，打包为gentle_and_lowly_mp3.zip
 - `mp3_download_list.txt`: 自动生成的aria2下载列表
 - `verify_downloads.js`: 下载完整性验证脚本
+- `gentle_and_lowly_mp3.zip`: 打包好的全部mp3文件
 
 ## 下载内容
 
