@@ -2,6 +2,7 @@ const axios = require('axios');
 const fs = require('fs');
 const path = require('path');
 const https = require('https');
+const { execSync } = require('child_process');  
 
 // 创建一个 https agent，防止下载被中断
 const httpsAgent = new https.Agent({ keepAlive: true });
@@ -29,6 +30,7 @@ async function downloadFile(fileUrl, outputLocationPath) {
       resolve();
     });
     writer.on('error', (err) => {
+      console.error(`写入文件错误: ${err.message}`); // 打印写入错误
       if (fs.existsSync(tempPath)) {
         fs.unlinkSync(tempPath); // 删除临时文件
       }
@@ -72,10 +74,22 @@ async function downloadWithConcurrency(links, outputDir) {
       activeDownloads.add(downloadPromise);
     }
 
-    await Promise.race(activeDownloads);
+    if (activeDownloads.size > 0) {
+      try {
+        await Promise.race(activeDownloads);
+      } catch (error) {
+        console.error('Promise.race 错误:', error.message);
+      }
+    } else {
+      break; // 如果没有 activeDownloads，则退出循环
+    }
   }
 
-  await Promise.allSettled(activeDownloads);
+  try {
+    await Promise.allSettled(Array.from(activeDownloads)); // 转换为数组
+  } catch (error) {
+    console.error('Promise.allSettled 错误:', error.message);
+  }
 
   if (failedFiles.length > 0) {
     console.log('\n❌ 以下文件下载失败:');
@@ -104,18 +118,25 @@ async function main() {
 
     const outputDir = path.join(__dirname, "gentle_and_lowly_mp3");
     if (!fs.existsSync(outputDir)) {
-      fs.mkdirSync(outputDir, { recursive: true });
+      try {
+        fs.mkdirSync(outputDir, { recursive: true });
+      } catch (mkdirError) {
+        console.error('创建目录失败:', mkdirError.message);
+        return; // 如果创建目录失败，直接退出
+      }
     }
 
+    console.log('开始下载任务...'); // 添加开始下载任务的日志
     await downloadWithConcurrency(mp3Links, outputDir);
+    console.log('下载任务完成！'); // 添加下载任务完成的日志
 
-    console.log('\n✅ 下载任务完成！');
+    // console.log('\n✅ 下载任务完成！');
   } catch (error) {
-    console.error('发生错误:', error.message);
+    console.error('发生错误:', error.stack || error.message);
   } finally {
-    console.log('开始验证下载结果...');
-    // const verifyScript = path.join(__dirname, 'verify_downloads.js');
-    // execSync(`node ${verifyScript}`, { stdio: 'inherit' });
+    console.log('\n开始验证下载结果...');
+    const verifyScript = path.join(__dirname, 'verify_downloads.js');
+    execSync(`node ${verifyScript}`, { stdio: 'inherit' });
     console.log('验证完成。');
   }
 }
