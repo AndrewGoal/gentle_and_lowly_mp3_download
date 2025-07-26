@@ -11,6 +11,10 @@ if (!fs.existsSync(downloadDir)) {
   fs.mkdirSync(downloadDir, { recursive: true });
 }
 
+// 解析命令行参数
+const args = process.argv.slice(2);
+const onlyGenerateList = args.includes('--only-list') || args.includes('-l');
+
 async function main() {
   try {
     // 获取网页内容
@@ -42,14 +46,20 @@ async function main() {
     fs.writeFileSync(downloadListPath, downloadListContent);
     console.log(`已创建下载列表文件: ${downloadListPath}`);
     
-    // 使用aria2c进行下载
-    console.log('\n开始使用aria2c下载文件...');
-    const aria2Command = `aria2c --input-file="${downloadListPath}" --dir="${downloadDir}" --max-concurrent-downloads=3 --continue=true --max-connection-per-server=5 --min-split-size=1M --split=5 --check-certificate=false --console-log-level=notice`;
-    
-    console.log(`执行命令: ${aria2Command}`);
-    execSync(aria2Command, { stdio: 'inherit' });
-    
-    console.log('\n✅ 所有文件下载完成！');
+    // 根据参数决定是否执行下载
+    if (onlyGenerateList) {
+      console.log('\n仅生成下载列表，不执行下载。');
+      console.log('如需下载，请运行: node aria_download.js');
+    } else {
+      // 使用aria2c进行下载
+      console.log('\n开始使用aria2c下载文件...');
+      const aria2Command = `aria2c --input-file="${downloadListPath}" --dir="${downloadDir}" --max-concurrent-downloads=3 --continue=true --max-connection-per-server=5 --min-split-size=1M --split=5 --check-certificate=false --console-log-level=notice`;
+      
+      console.log(`执行命令: ${aria2Command}`);
+      execSync(aria2Command, { stdio: 'inherit' });
+      
+      console.log('\n✅ 所有文件下载完成！');
+    }
   } catch (error) {
     console.error('发生错误:', error.message);
   }
