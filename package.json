@@ -1,7 +1,7 @@
 {
-  "name": "rouheqianbei",
+  "name": "gentle_and_lowly_mp3_download",
   "version": "1.0.0",
-  "main": "download_mp3.js",
+  "main": "aria2_download.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
