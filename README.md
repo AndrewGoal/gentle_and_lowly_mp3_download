@@ -1,8 +1,17 @@
-# 柔和谦卑有声书下载工具
+# 《柔和谦卑》有声书下载工具
 
 这是一个用于下载[《柔和谦卑》](https://bafuhuoban.com/gentle-and-lowly/)有声书MP3文件的Node.js工具集。项目提供了多种下载方式，包括直接下载和使用aria2加速下载。
 
-## 功能特点
+## 直接坐享其成
+
+一次下载所有mp3文件：
+
+https://github.com/AndrewGoal/gentle_and_lowly_mp3_download/raw/refs/heads/master/gentle_and_lowly_mp3.zip
+
+
+## 不坐享其成，选择自己折腾可以继续看：
+
+### 功能特点
 
 - 自动从网站提取MP3文件链接
 - 支持使用Node.js直接下载
@@ -10,13 +19,13 @@
 - 自动创建下载目录和下载列表
 - 支持下载完整性验证
 
-## 安装要求
+### 安装要求
 
 - Node.js (v12或更高版本)
 - npm
 - aria2c (可选，用于加速下载)
 
-## 安装步骤
+### 安装步骤
 
 1. 克隆此仓库
    ```bash
@@ -38,15 +47,15 @@
    sudo apt-get install aria2
    ```
 
-## 使用方法
+### 使用方法
 
-### 方法1：使用Node.js直接下载
+#### 方法1：使用Node.js直接下载
 
 ```bash
 node download_mp3.js
 ```
 
-### 方法2：使用aria2加速下载
+#### 方法2：使用aria2加速下载
 
 ```bash
 node aria_download.js
@@ -56,7 +65,7 @@ node aria_download.js
 bash download_with_aria2.sh
 ```
 
-### 单独运行验证脚本
+#### 单独运行验证脚本
 
 运行以下命令以验证所有MP3文件是否已正确下载：
 ```bash
@@ -65,7 +74,7 @@ node verify_downloads.js
 
 该脚本会检查下载目录中的文件是否有缺失，以上方法1、2执行到最后都已调用该脚本进行了验证。
 
-## 文件说明
+### 文件说明
 
 - `download_mp3.js`: 使用Node.js直接下载MP3文件
 - `aria_download.js`: 生成aria2下载列表并使用aria2c下载
@@ -74,14 +83,14 @@ node verify_downloads.js
 - `verify_downloads.js`: 下载完整性验证脚本
 - `gentle_and_lowly_mp3.zip`: 打包好的全部mp3文件
 
-## 下载内容
+### 下载内容
 
 本工具下载的是《柔和谦卑》有声书的MP3文件，这些文件将被保存在项目目录下的`gentle_and_lowly_mp3`文件夹中。
 
-## 许可证
+### 许可证
 
 [ISC](https://opensource.org/licenses/ISC)
 
-## 免责声明
+### 免责声明
 
 本工具仅用于个人学习使用。请尊重版权，不要商业贩售下载的内容。使用本工具下载的内容版权归原作者所有。
