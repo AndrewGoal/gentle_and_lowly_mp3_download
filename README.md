@@ -1,6 +1,6 @@
 # 《柔和谦卑》有声书下载工具
 
-这是一个用于下载[《柔和谦卑》](https://bafuhuoban.com/gentle-and-lowly/)有声书MP3文件的Node.js工具集。项目提供了多种下载方式，包括直接下载和使用aria2加速下载。
+这是一个用于下载[《柔和谦卑》](https://bafuhuoban.com/gentle-and-lowly/)(已失效，本项目爬虫脚本目标已不存在，仅剩下最精华的mp3音频如下，另外，可以访问[备用网站](https://yanjingbook.com/Gentle_and_Lowly)）有声书MP3文件的Node.js工具集。项目提供了多种下载方式，包括直接下载和使用aria2加速下载。
 
 ## 直接坐享其成
 
