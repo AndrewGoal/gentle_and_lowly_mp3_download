@@ -4,7 +4,17 @@
 
 ## 直接坐享其成
 
-一次下载所有mp3文件：
+### 在线播放（M3U 播放列表）
+
+可直接将以下 M3U 播放列表地址导入支持在线音频播放的播放器（如 VLC、PotPlayer、IINA、mpv 或网页播放器）：
+
+```
+https://raw.githubusercontent.com/AndrewGoal/gentle_and_lowly_mp3_download/master/gentle_and_lowly.m3u
+```
+
+播放列表共包含全书 25 篇真人朗读（推荐语、引言及第 1–23 章），直接指向 [yanjingbook.com](https://yanjingbook.com/Gentle_and_Lowly#book-toc) 的 MP3 音频地址，无需本地下载即可在线连续播放。
+
+### 一次下载所有 MP3 文件
 
 https://github.com/AndrewGoal/gentle_and_lowly_mp3_download/raw/refs/heads/master/gentle_and_lowly_mp3.zip
 
@@ -65,6 +75,14 @@ node aria_download.js
 bash download_with_aria2.sh
 ```
 
+#### 生成/更新 M3U 在线播放列表
+
+如需从 [yanjingbook.com](https://yanjingbook.com/Gentle_and_Lowly#book-toc) 重新提取章节音频链接并生成 `gentle_and_lowly.m3u`：
+
+```bash
+node generate_m3u.js
+```
+
 #### 单独运行验证脚本
 
 运行以下命令以验证所有MP3文件是否已正确下载：
@@ -76,6 +94,8 @@ node verify_downloads.js
 
 ### 文件说明
 
+- `gentle_and_lowly.m3u`: 《柔和谦卑》全书 25 篇真人朗读的 M3U 在线播放列表（直指网站 MP3 地址）
+- `generate_m3u.js`: 从 yanjingbook.com 提取全书 MP3 链接并生成 `gentle_and_lowly.m3u`
 - `download_mp3.js`: 使用Node.js直接下载MP3文件
 - `aria_download.js`: 生成aria2下载列表并使用aria2c下载
 - `download_with_aria2.sh`: 用aria_download.js生成下载任务文件，用aria2c下载，完成后验证，打包为gentle_and_lowly_mp3.zip
