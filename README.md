@@ -6,13 +6,18 @@
 
 ### 在线播放（M3U 播放列表）
 
-可直接将以下 M3U 播放列表地址导入支持在线音频播放的播放器（如 VLC、PotPlayer、IINA、mpv 或网页播放器）：
+可直接将以下任意一个 M3U 播放列表地址导入支持在线音频播放的播放器（如 VLC、PotPlayer、IINA、mpv 或网页播放器）：
 
-```
-https://raw.githubusercontent.com/AndrewGoal/gentle_and_lowly_mp3_download/master/gentle_and_lowly.m3u
-```
+- **GitHub 仓库托管 MP3 版**（指向本仓库 `mp3/` 目录下的 25 个 MP3 文件）：
+  ```
+  https://raw.githubusercontent.com/AndrewGoal/gentle_and_lowly_mp3_download/master/gentle_and_lowly_mp3.m3u
+  ```
+- **原站音频直链版**（指向 [yanjingbook.com](https://yanjingbook.com/Gentle_and_Lowly#book-toc) 的 MP3 音频地址）：
+  ```
+  https://raw.githubusercontent.com/AndrewGoal/gentle_and_lowly_mp3_download/master/gentle_and_lowly.m3u
+  ```
 
-播放列表共包含全书 25 篇真人朗读（推荐语、引言及第 1–23 章），直接指向 [yanjingbook.com](https://yanjingbook.com/Gentle_and_Lowly#book-toc) 的 MP3 音频地址，无需本地下载即可在线连续播放。
+两个播放列表均包含全书 25 篇真人朗读（推荐语、引言及第 1–23 章），无需本地下载即可在线连续播放。
 
 ### 一次下载所有 MP3 文件
 
@@ -94,6 +99,8 @@ node verify_downloads.js
 
 ### 文件说明
 
+- `mp3/`: 从 `gentle_and_lowly_mp3.zip` 解压出的全书 25 个 MP3 音频文件
+- `gentle_and_lowly_mp3.m3u`: 指向本仓库 `mp3/` 目录的 M3U 在线播放列表
 - `gentle_and_lowly.m3u`: 《柔和谦卑》全书 25 篇真人朗读的 M3U 在线播放列表（直指网站 MP3 地址）
 - `generate_m3u.js`: 从 yanjingbook.com 提取全书 MP3 链接并生成 `gentle_and_lowly.m3u`
 - `download_mp3.js`: 使用Node.js直接下载MP3文件
